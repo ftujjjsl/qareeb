@@ -31,8 +31,8 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     tag: "EDUCATION",
     title: "School & Learning Curiosity",
     description:
-      "Building core academic habits in Morocco while developing a strong curiosity for how computers, software, and digital systems work behind the screen.",
-    visualLabel: "NOTEBOOK // EARLY CURIOSITY",
+      "Building core academic habits in Morocco while developing a strong curiosity for how computers, software, and digital systems work.",
+    visualLabel: "EARLY CURIOSITY",
     accent: "white",
   },
   {
@@ -41,8 +41,8 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     tag: "WEB BASICS",
     title: "Introduction to Programming",
     description:
-      "Learning the building blocks of the web—structuring pages with HTML, shaping visual layouts with CSS, and adding interactivity with JavaScript.",
-    visualLabel: "HTML / CSS / JS // FIRST LINES",
+      "Learning the building blocks of the web—structuring pages with HTML, shaping layouts with CSS, and adding interactivity with JavaScript.",
+    visualLabel: "HTML / CSS / JS",
     accent: "red",
   },
   {
@@ -51,8 +51,8 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     tag: "HARDWARE",
     title: "Basic Arduino Exploration",
     description:
-      "Experimenting with basic Arduino concepts, sensors, and simple circuits to understand how code can interact with the physical world.",
-    visualLabel: "MICROCONTROLLER // PROTOTYPING",
+      "Experimenting with basic Arduino concepts, sensors, and simple circuits to understand how code interacts with the physical world.",
+    visualLabel: "ARDUINO BASICS",
     accent: "dark",
   },
   {
@@ -61,8 +61,8 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     tag: "AI WORKFLOW",
     title: "AI-Assisted Development",
     description:
-      "Exploring Artificial Intelligence as a creative and technical partner—using AI-assisted workflows to prototype faster, debug problems, and learn modern architectures.",
-    visualLabel: "AI × HUMAN // CREATIVE LOOP",
+      "Using Artificial Intelligence as a practical learning and prototyping partner to debug problems and explore modern web architectures.",
+    visualLabel: "AI × DEVELOPMENT",
     accent: "red",
   },
   {
@@ -71,18 +71,18 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     tag: "DIGITAL BUILDS",
     title: "Personal Digital Projects",
     description:
-      "Turning concepts into structured web projects like QAREEB and an educational video sharing platform concept for students and teachers.",
-    visualLabel: "QAREEB & EDU PLATFORM",
+      "Building QAREEB and exploring AI assistant interface concepts like J.A.R.V.I.S. to turn ideas into structured digital experiences.",
+    visualLabel: "QAREEB & J.A.R.V.I.S.",
     accent: "white",
   },
   {
     id: "environmental-tech",
     period: "STAGE 06",
     tag: "GREEN TECH",
-    title: "Environmental Technology Projects",
+    title: "Water Recycling Project",
     description:
-      "Participating in student environmental technology work focused on smart water recycling and practical sustainability ideas.",
-    visualLabel: "WATER RECYCLING // IMPACT",
+      "Participating in a student environmental technology project exploring wastewater recycling and Arduino-based monitoring ideas.",
+    visualLabel: "WATER RECYCLING",
     accent: "red",
   },
 ];
@@ -100,35 +100,35 @@ export const TECHNICAL_SKILLS: SkillItem[] = [
     category: "technical",
     code: "T—01",
     description:
-      "Semantic document structure, accessible landmarks, and clean markup foundations for web experiences.",
+      "Semantic document structure, accessible landmarks, and clean markup foundations.",
   },
   {
     name: "CSS",
     category: "technical",
     code: "T—02",
     description:
-      "Editorial layouts, responsive grids, custom typography styling, clip-paths, and motion-ready stylesheets.",
+      "Editorial layouts, responsive grids, custom typography styling, and clip-path compositions.",
   },
   {
     name: "JavaScript",
     category: "technical",
     code: "T—03",
     description:
-      "Interactive DOM behavior, client-side logic, form validation, and dynamic web application flows.",
+      "Interactive DOM behavior, client-side logic, form validation, and dynamic application flows.",
   },
   {
     name: "Arduino Basics",
     category: "technical",
     code: "T—04",
     description:
-      "Introductory microcontroller logic and sensor-based prototyping for student hardware and environmental concepts.",
+      "Introductory microcontroller logic and sensor concepts for student hardware and environmental ideas.",
   },
   {
     name: "AI-Assisted Development",
     category: "technical",
     code: "T—05",
     description:
-      "Leveraging AI tools thoughtfully to accelerate prototyping, explore architectures, and refine code quality.",
+      "Using AI tools to accelerate prototyping, understand architectures, and refine code.",
   },
 ];
 
@@ -138,37 +138,47 @@ export const PERSONAL_SKILLS: SkillItem[] = [
     category: "personal",
     code: "P—01",
     description:
-      "Approaching unfamiliar challenges by breaking them down and testing practical, original solutions.",
+      "Breaking down unfamiliar challenges and testing practical solutions.",
   },
   {
     name: "Communication",
     category: "personal",
     code: "P—02",
     description:
-      "Explaining technical and creative ideas clearly across peers, teachers, and collaborative projects.",
+      "Explaining technical and creative ideas clearly across peers, teachers, and team projects.",
   },
   {
     name: "Open-Mindedness",
     category: "personal",
     code: "P—03",
     description:
-      "Staying receptive to feedback, new tools, and different perspectives when iterating on a concept.",
+      "Staying receptive to feedback, new tools, and different perspectives when iterating.",
   },
   {
     name: "Creativity",
     category: "personal",
     code: "P—04",
     description:
-      "Blending visual storytelling, editorial aesthetics, and digital technology into distinct experiences.",
+      "Combining visual design and technology into distinctive digital experiences.",
   },
   {
     name: "Perseverance",
     category: "personal",
     code: "P—05",
     description:
-      "Pushing through debugging, learning curves, and complex builds until an idea becomes real.",
+      "Working through debugging and learning curves until a concept becomes real.",
   },
 ];
+
+export interface ProjectScreenshot {
+  id: string;
+  title: string;
+  caption: string;
+  kind: "image" | "placeholder";
+  src?: string;
+  alt?: string;
+  neededNote?: string;
+}
 
 export interface ProjectData {
   slug: string;
@@ -176,14 +186,16 @@ export interface ProjectData {
   title: string;
   shortTitle: string;
   category: string;
+  statusBadge: string;
   summary: string;
   background: string;
   objective: string;
   contribution: string[];
   technologies: string[];
   statusNote: string;
-  accentStyle: "red-cutout" | "white-editorial" | "dark-blueprint";
+  themeAccent?: "red" | "cyan";
   internalDemoHref?: string;
+  screenshots: ProjectScreenshot[];
 }
 
 export const PROJECTS: ProjectData[] = [
@@ -193,65 +205,139 @@ export const PROJECTS: ProjectData[] = [
     title: "QAREEB",
     shortTitle: "QAREEB",
     category: "DIGITAL PLATFORM",
+    statusBadge: "ACTIVE PROTOTYPE",
     summary:
-      "A digital platform project focused on building a useful, accessible digital experience for navigating everyday procedures and information.",
+      "A digital platform built to help people in Morocco understand administrative procedures, organize required documents, and navigate public services.",
     background:
-      "Navigating administrative procedures and public service requirements can feel fragmented and confusing. QAREEB was conceived as a structured digital companion to bring clarity, checklists, and guidance closer to users.",
+      "Administrative procedures can feel scattered and difficult to follow. QAREEB was designed as a structured web companion that organizes procedure steps, document checklists, and official links in one clear interface.",
     objective:
-      "Build a clean, structured web platform where users can explore procedures, organize required document checklists, and interact with guided digital tools.",
+      "Build a practical, multi-page web platform where users can search procedures, track document checklists, and use a guided assistant.",
     contribution: [
-      "Concept direction and user-focused digital experience design.",
-      "Structuring multi-page navigation, procedure organization, and interactive checklist flows.",
-      "Iterative prototyping and UI refinement using modern web technologies and AI-assisted development.",
+      "Concept direction and user-focused digital experience structure.",
+      "Organizing procedure categories, document checklists, and navigation flows.",
+      "Iterative UI prototyping and refinement using Next.js, TypeScript, and AI-assisted development.",
     ],
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "React", "Zod"],
     statusNote:
-      "Active web platform prototype housed in this repository. Visual previews below reflect the project architecture; no fabricated user metrics are claimed.",
-    accentStyle: "red-cutout",
+      "Active web platform housed in this repository. Main visual uses the genuine QAREEB platform graphic; additional UI screenshot slots are marked below until desktop/mobile captures are added.",
+    themeAccent: "red",
     internalDemoHref: "/procedures",
+    screenshots: [
+      {
+        id: "qareeb-main",
+        title: "QAREEB — Platform Overview Graphic",
+        caption: "Genuine QAREEB platform visual asset from the project repository.",
+        kind: "image",
+        src: "/images/hero-graphic.jpg",
+        alt: "QAREEB digital platform overview illustration showing procedures, checklists, and security",
+      },
+      {
+        id: "qareeb-procedures-slot",
+        title: "Procedures Directory Interface",
+        caption: "Placeholder — genuine screenshot of /procedures desktop/mobile view needed.",
+        kind: "placeholder",
+        neededNote: "Add a screenshot of the QAREEB /procedures directory page.",
+      },
+      {
+        id: "qareeb-checklist-slot",
+        title: "Document Checklist & Assistant",
+        caption: "Placeholder — genuine screenshot of /dashboard/checklist or /dashboard/assistant needed.",
+        kind: "placeholder",
+        neededNote: "Add a screenshot of the interactive checklist or assistant view.",
+      },
+    ],
   },
   {
-    slug: "education-platform",
+    slug: "jarvis",
     number: "02",
-    title: "EDUCATIONAL VIDEO PLATFORM",
-    shortTitle: "EDU VIDEO",
-    category: "WEB CONCEPT",
+    title: "J.A.R.V.I.S.",
+    shortTitle: "J.A.R.V.I.S.",
+    category: "AI PERSONAL ASSISTANT",
+    statusBadge: "CONCEPT / WORK IN PROGRESS",
     summary:
-      "A website concept designed to help students share educational presentation videos with teachers in an organized learning space.",
+      "An AI Personal Assistant inspired by Iron Man's fictional assistant, exploring a futuristic dark interface with cyan and electric-blue accents, circular AI HUD, and voice interaction.",
     background:
-      "Students frequently prepare video presentations for school assignments, yet sharing large files or tracking teacher feedback across scattered messaging apps is messy.",
+      "Inspired by Iron Man's J.A.R.V.I.S., this project explores how a personal AI assistant can feel responsive, visual, and futuristic—moving beyond plain text boxes toward a circular HUD, voice waveform feedback, and conversational interaction.",
     objective:
-      "Design a dedicated, distraction-free web concept that streamlines how students submit presentation videos and how teachers review them.",
+      "Design and prototype a dark futuristic AI assistant interface featuring a circular HUD core, voice interaction states, and a clean conversation panel.",
     contribution: [
-      "Defining the core student-to-teacher video sharing workflow and page structure.",
-      "Designing clear upload, presentation listing, and review interface concepts.",
-      "Prototyping front-end layout ideas focused on clarity and ease of use.",
+      "Visual direction centered on a dark HUD with cyan (#00E5FF) and electric-blue (#0088FF) accents.",
+      "Designing the circular J.A.R.V.I.S. core visual and voice/conversation layout concepts.",
+      "Exploring AI-assisted prototyping for interactive voice and chat workflows.",
     ],
-    technologies: ["HTML", "CSS", "JavaScript", "UI/UX Concept"],
+    technologies: ["AI Interface Concept", "HTML / CSS", "JavaScript", "UI/UX Design"],
     statusNote:
-      "Concept & front-end design exploration. Visual frames represent honest interface mockups rather than a deployed production service.",
-    accentStyle: "white-editorial",
+      "Clearly identified as a Concept / Work in Progress. The main visual is the supplied J.A.R.V.I.S. core asset; voice and conversation UI frames below are marked as WIP concepts until full implementation screenshots are captured.",
+    themeAccent: "cyan",
+    screenshots: [
+      {
+        id: "jarvis-core",
+        title: "J.A.R.V.I.S. — Circular AI Core Interface",
+        caption: "Supplied J.A.R.V.I.S. futuristic circular HUD core in cyan and electric blue.",
+        kind: "image",
+        src: "/images/jarvis-core.jpg",
+        alt: "J.A.R.V.I.S. circular futuristic AI interface with glowing cyan rings on a black background",
+      },
+      {
+        id: "jarvis-voice-slot",
+        title: "Voice Interaction Visualization (WIP)",
+        caption: "Concept slot — real screenshot of the live voice-wave HUD needed once implemented.",
+        kind: "placeholder",
+        neededNote: "Add screenshot of the J.A.R.V.I.S. voice interaction screen when ready.",
+      },
+      {
+        id: "jarvis-chat-slot",
+        title: "AI Conversation Interface (WIP)",
+        caption: "Concept slot — real screenshot of the AI conversation panel needed once implemented.",
+        kind: "placeholder",
+        neededNote: "Add screenshot of the J.A.R.V.I.S. conversation UI when ready.",
+      },
+    ],
   },
   {
     slug: "water-recycling",
     number: "03",
-    title: "SMART WATER RECYCLING",
-    shortTitle: "WATER TECH",
+    title: "WATER RECYCLING PROJECT",
+    shortTitle: "WATER RECYCLING",
     category: "ENVIRONMENTAL TECH",
+    statusBadge: "STUDENT PROJECT",
     summary:
-      "A student environmental technology project exploring wastewater recycling and Arduino-based ideas for smarter water reuse.",
+      "A student environmental technology project exploring wastewater recycling, filtration stages, and Arduino-based monitoring ideas.",
     background:
-      "Water conservation is a critical challenge. As part of a student environmental technology initiative, this project explored how basic electronics and filtration concepts could work together.",
+      "Water scarcity makes responsible water reuse an urgent topic. As part of a student environmental technology initiative, this project explored how simple filtration concepts and introductory Arduino electronics could support water recycling.",
     objective:
-      "Explore practical wastewater recycling concepts paired with introductory Arduino sensing ideas to monitor and encourage responsible water reuse.",
+      "Explore practical wastewater recycling concepts paired with basic Arduino sensing ideas to encourage responsible water reuse.",
     contribution: [
-      "Collaborating on the environmental concept and system flow for wastewater reuse.",
-      "Exploring basic Arduino logic and sensor concepts for monitoring water stages.",
-      "Presenting the project's purpose and technical idea clearly to an audience.",
+      "Collaborating on the environmental concept and multi-stage filtration flow.",
+      "Exploring introductory Arduino logic and sensor ideas for monitoring water stages.",
+      "Preparing and presenting the project's purpose and technical concept.",
     ],
     technologies: ["Arduino Basics", "Environmental Tech", "Hardware Concept"],
     statusNote:
-      "Student environmental technology project. Diagrams and frames represent conceptual system architecture; no unverified field deployment metrics are claimed.",
-    accentStyle: "dark-blueprint",
+      "Student environmental technology project. Real physical prototype or team presentation photos have not been uploaded yet—placeholders below show which genuine photos are needed.",
+    themeAccent: "red",
+    screenshots: [
+      {
+        id: "water-main-slot",
+        title: "Main Prototype / Project Setup Photo",
+        caption: "Placeholder — genuine photo of the water recycling prototype needed.",
+        kind: "placeholder",
+        neededNote: "Upload a real photo of the water recycling prototype or model.",
+      },
+      {
+        id: "water-arduino-slot",
+        title: "Arduino & Sensor Wiring",
+        caption: "Placeholder — genuine photo of the Arduino board / sensor setup needed.",
+        kind: "placeholder",
+        neededNote: "Upload a real photo of the Arduino components or circuit.",
+      },
+      {
+        id: "water-presentation-slot",
+        title: "Filtration Stages / Student Presentation",
+        caption: "Placeholder — genuine photo of the filtration stages or presentation needed.",
+        kind: "placeholder",
+        neededNote: "Upload a real photo of the filtration test or project presentation.",
+      },
+    ],
   },
 ];

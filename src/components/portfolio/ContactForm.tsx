@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { ArrowUpRight, CheckCircle2, AlertCircle, Send } from "lucide-react";
 import { EditorialHeading } from "./EditorialHeading";
 import { TornPaper } from "./TornPaper";
@@ -13,17 +13,23 @@ interface FormErrors {
 }
 
 export function ContactForm() {
+  const mountedAtRef = useRef<number>(Date.now());
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState(""); // honeypot
   const [errors, setErrors] = useState<FormErrors>({});
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [status, setStatus] = useState<
+    "idle" | "submitting" | "success" | "error"
+  >("idle");
   const [serverNote, setServerNote] = useState("");
 
   const validate = (): boolean => {
     const next: FormErrors = {};
-    if (name.trim().length < 2) next.name = "Please enter at least 2 characters.";
+    if (name.trim().length < 2) {
+      next.name = "Please enter your full name (at least 2 characters).";
+    }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       next.email = "Please enter a valid email address.";
     }
@@ -41,6 +47,13 @@ export function ContactForm() {
     e.preventDefault();
     if (!validate()) return;
 
+    // Basic anti-bot timing check
+    if (Date.now() - mountedAtRef.current < 1000) {
+      setStatus("error");
+      setServerNote("Submission was too fast. Please wait a moment and try again.");
+      return;
+    }
+
     setStatus("submitting");
     setServerNote("");
 
@@ -53,28 +66,30 @@ export function ContactForm() {
           email: email.trim(),
           subject: subject.trim(),
           message: message.trim(),
+          website: website.trim(),
         }),
       });
 
       const data = await res.json();
       if (!res.ok) {
         setStatus("error");
-        setServerNote(data?.error || "Could not submit your message.");
+        setServerNote(data?.error || "Could not send your message.");
         return;
       }
 
       setStatus("success");
       setServerNote(
-        `Message validated and recorded in the local portfolio API (Ref: ${data.id}). Note: no external email delivery service is configured in this environment.`
+        data?.message || "Your message has been delivered successfully."
       );
       setName("");
       setEmail("");
       setSubject("");
       setMessage("");
+      setWebsite("");
       setErrors({});
     } catch {
       setStatus("error");
-      setServerNote("Network error while submitting the form. Please try again.");
+      setServerNote("Network error while sending the message. Please try again.");
     }
   };
 
@@ -85,11 +100,11 @@ export function ContactForm() {
           eyebrow="06 // CONTACT"
           title="LET'S BUILD SOMETHING"
           accentWord="MEANINGFUL."
-          annotation="open to ideas, learning &amp; collaboration"
+          annotation="direct message &amp; collaboration"
         />
 
         <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* Left: Red Torn Paper & Verified Links */}
+          {/* Left: Red Torn Paper & Direct Channels */}
           <div className="space-y-8 lg:col-span-5">
             <TornPaper variant="red" edge="all" withTape tapePosition="top-left">
               <div className="p-7 sm:p-9">
@@ -106,29 +121,24 @@ export function ContactForm() {
 
                 <div className="mt-6 space-y-3 border-t border-white/25 pt-5">
                   <a
+                    href="mailto:saidloulid331@gmail.com"
+                    className="flex items-center justify-between border border-white/30 bg-[#080808]/30 px-4 py-3 font-mono text-xs tracking-[0.12em] text-white transition-colors hover:bg-[#080808]"
+                  >
+                    <span>EMAIL // saidloulid331@gmail.com</span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0" />
+                  </a>
+                  <a
                     href="https://github.com/ftujjjsl"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-between border border-white/30 bg-[#080808]/30 px-4 py-3 font-mono text-xs tracking-[0.18em] text-white uppercase transition-colors hover:bg-[#080808]"
                   >
                     <span>GITHUB // @FTUJJJSL</span>
-                    <ArrowUpRight className="h-4 w-4" />
+                    <ArrowUpRight className="h-4 w-4 shrink-0" />
                   </a>
                 </div>
               </div>
             </TornPaper>
-
-            <div className="paper-surface torn-edge-all p-6 text-[#080808]">
-              <p className="font-mono text-[10px] font-bold tracking-[0.2em] text-[#E10613] uppercase">
-                TRANSPARENCY NOTE
-              </p>
-              <p className="mt-2 text-xs leading-relaxed text-[#080808]/80">
-                Submitting the form validates your message and stores it via the
-                local <code className="font-mono font-bold">/api/contact</code>{" "}
-                endpoint. No external SMTP/email relay is active in this
-                preview environment.
-              </p>
-            </div>
           </div>
 
           {/* Right: Contact Form */}
@@ -138,13 +148,27 @@ export function ContactForm() {
               noValidate
               className="dark-paper-surface space-y-6 border border-white/15 p-7 sm:p-10"
             >
+              {/* Honeypot field hidden from users */}
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="contact-website">Website</label>
+                <input
+                  id="contact-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
+              </div>
+
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="contact-name"
                     className="mb-2 block font-mono text-[11px] tracking-[0.2em] text-white/75 uppercase"
                   >
-                    NAME *
+                    FULL NAME *
                   </label>
                   <input
                     id="contact-name"
@@ -152,7 +176,7 @@ export function ContactForm() {
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Your name"
+                    placeholder="Your full name"
                     className="w-full border border-white/20 bg-[#080808] px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#E10613] focus:outline-none"
                   />
                   {errors.name && (
@@ -167,7 +191,7 @@ export function ContactForm() {
                     htmlFor="contact-email"
                     className="mb-2 block font-mono text-[11px] tracking-[0.2em] text-white/75 uppercase"
                   >
-                    EMAIL *
+                    EMAIL ADDRESS *
                   </label>
                   <input
                     id="contact-email"
@@ -222,7 +246,7 @@ export function ContactForm() {
                   rows={5}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tell me about what you'd like to build..."
+                  placeholder="Write your message..."
                   className="w-full resize-y border border-white/20 bg-[#080808] px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#E10613] focus:outline-none"
                 />
                 {errors.message && (

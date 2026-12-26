@@ -78,8 +78,7 @@ export function GlobalFooter() {
         </div>
 
         <div className="mt-14 flex flex-col justify-between gap-3 border-t border-white/10 pt-6 font-mono text-[11px] tracking-[0.2em] text-white/45 uppercase sm:flex-row sm:items-center">
-          <span>IDENTITY // ADAM LOULID — MOROCCO</span>
-          <span>RED × BLACK × WHITE MIXED MEDIA</span>
+          <span>ADAM LOULID — MOROCCO</span>
         </div>
       </div>
     </footer>
